@@ -1,3 +1,5 @@
+import { type } from "@/components/site/type";
+
 const reviews = [
   {
     quote:
@@ -34,9 +36,7 @@ const reviews = [
 export function Reviews() {
   return (
     <section id="reviews" className="scroll-mt-24 px-6 py-16 sm:py-20">
-      <h2 className="text-center text-3xl font-semibold text-darkblue sm:text-4xl">
-        Reviews
-      </h2>
+      <h2 className={`text-center ${type.section}`}>Reviews</h2>
       <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-6">
         {reviews.map((review) => (
           <article
@@ -44,9 +44,11 @@ export function Reviews() {
             className="rounded-2xl bg-secondary p-6 text-white shadow-sm sm:p-8"
           >
             <blockquote>
-              <p className="text-lg leading-relaxed">{review.quote}</p>
+              <p className={type.bodyOnDark}>{review.quote}</p>
             </blockquote>
-            <p className="mt-5 text-right text-lg font-medium">{review.author}</p>
+            <p className="mt-5 text-right text-base font-semibold text-white sm:text-lg">
+              {review.author}
+            </p>
           </article>
         ))}
       </div>

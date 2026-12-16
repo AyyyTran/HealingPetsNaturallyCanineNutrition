@@ -1,3 +1,5 @@
+import { type } from "@/components/site/type";
+
 const conditions = [
   "Allergies",
   "Yeast Issues",
@@ -17,10 +19,8 @@ export function Services() {
   return (
     <section id="services" className="scroll-mt-24 bg-grey px-6 py-16 sm:py-20">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-center text-3xl font-semibold text-darkblue sm:text-4xl">
-          Services
-        </h2>
-        <p className="mx-auto mt-4 max-w-3xl text-center text-lg leading-relaxed text-darkblue/85">
+        <h2 className={`text-center ${type.section}`}>Services</h2>
+        <p className={`mx-auto mt-4 max-w-3xl text-center ${type.lede}`}>
           I provide guidance on the right path for food and supplements to
           manage and in some cases, prevent these health issues.
         </p>
@@ -34,10 +34,12 @@ export function Services() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-center text-darkblue/70">And many more...</p>
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-secondary px-6 py-8 text-center text-lg leading-relaxed text-white sm:px-10">
-          <h3 className="text-xl font-semibold">Why Consult With Me?</h3>
-          <p className="mt-4">
+        <p className={`mt-4 text-center ${type.lede}`}>And many more...</p>
+        <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-secondary px-6 py-8 text-center sm:px-10">
+          <h3 className="text-xl font-semibold text-white">
+            Why Consult With Me?
+          </h3>
+          <p className={`mt-4 ${type.bodyOnDark}`}>
             Are you currently dealing with Allergies, Organ issues/disease,
             obesity, or any other health issues? Or are you proactively seeking to
             prevent these problems? You&apos;re in the right place. As a certified

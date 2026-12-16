@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-const body = "text-lg leading-8 text-darkblue/90";
+import { type } from "@/components/site/type";
 
 const rustyConcerns = [
   "yeast infections",
@@ -19,12 +18,15 @@ function DogPhoto({
   width,
   height,
   className,
+  priority = false,
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
   className?: string;
+  /** Prefer for images that can become LCP (e.g. About intro on #about). */
+  priority?: boolean;
 }) {
   return (
     <div className={className}>
@@ -33,6 +35,8 @@ function DogPhoto({
         alt={alt}
         width={width}
         height={height}
+        priority={priority}
+        loading={priority ? "eager" : "lazy"}
         className="h-auto w-full"
       />
     </div>
@@ -43,12 +47,8 @@ export function About() {
   return (
     <section id="about" className="scroll-mt-24 bg-grey px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="text-center text-sm font-semibold tracking-[0.2em] text-secondary uppercase">
-          Your consultant
-        </p>
-        <h2 className="mt-3 text-center text-3xl font-semibold text-darkblue sm:text-4xl">
-          About Me
-        </h2>
+        <p className={`text-center ${type.eyebrow}`}>Your consultant</p>
+        <h2 className={`mt-3 text-center ${type.section}`}>About Me</h2>
 
         <div className="mt-12 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-darkblue/10 lg:grid lg:grid-cols-[minmax(16rem,22rem)_1fr] lg:items-start">
           <DogPhoto
@@ -56,10 +56,11 @@ export function About() {
             alt="Rusty the French Bulldog sitting in an orange hoodie"
             width={552}
             height={640}
+            priority
             className="w-full min-w-0 lg:min-w-[16rem]"
           />
           <div className="flex flex-col justify-center p-8 sm:p-12">
-            <p className={body}>
+            <p className={type.body}>
               Hi there! I&apos;m <strong>Karissa</strong>, your dedicated Dog
               Nutrition Consultant. Passionate about promoting optimal health for
               your furry companions, I&apos;m here to guide you on a personalized
@@ -70,8 +71,8 @@ export function About() {
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <article className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-darkblue/10 sm:p-10">
-            <h3 className="text-xl font-semibold text-secondary">Experience</h3>
-            <p className={`mt-4 ${body}`}>
+            <h3 className={type.subhead}>Experience</h3>
+            <p className={`mt-4 ${type.body}`}>
               With an education in evidence-based canine nutrition, multiple
               certifications, and years of experience working in the pet
               industry, I specialize in creating tailored nutrition plans for
@@ -79,8 +80,8 @@ export function About() {
             </p>
           </article>
           <article className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-darkblue/10 sm:p-10">
-            <h3 className="text-xl font-semibold text-secondary">Mission</h3>
-            <p className={`mt-4 ${body}`}>
+            <h3 className={type.subhead}>Mission</h3>
+            <p className={`mt-4 ${type.body}`}>
               Let&apos;s make every meal a celebration of good health together. I
               am committed to providing evidence-based nutrition that improves
               your dog&apos;s overall well-being.
@@ -89,10 +90,8 @@ export function About() {
         </div>
 
         <div className="mt-20">
-          <h3 className="text-center text-3xl font-semibold text-darkblue">
-            My Story
-          </h3>
-          <p className="mx-auto mt-3 max-w-xl text-center text-darkblue/70">
+          <h3 className={`text-center ${type.subsection}`}>My Story</h3>
+          <p className={`mx-auto mt-3 max-w-xl text-center ${type.lede}`}>
             How Rusty — and a lot of trial, error, and study — led here.
           </p>
 
@@ -104,11 +103,9 @@ export function About() {
               height={640}
               className="mx-auto w-full max-w-md overflow-hidden rounded-3xl shadow-md"
             />
-            <div className="space-y-5">
-              <p className="text-sm font-semibold tracking-[0.18em] text-secondary uppercase">
-                Meeting Rusty
-              </p>
-              <p className={body}>
+            <div className="space-y-4">
+              <h4 className={type.subhead}>Meeting Rusty</h4>
+              <p className={type.body}>
                 Since my childhood, I have harbored a deep love for animals. When
                 I welcomed my first pet, a French Bulldog, into my life, I was
                 well aware of the breed&apos;s susceptibility to various health
@@ -120,10 +117,8 @@ export function About() {
           </div>
 
           <div className="mx-auto mt-14 max-w-3xl rounded-3xl bg-white p-8 shadow-sm ring-1 ring-darkblue/10 sm:p-10">
-            <p className="text-sm font-semibold tracking-[0.18em] text-secondary uppercase">
-              What wasn&apos;t working
-            </p>
-            <p className={`mt-4 ${body}`}>
+            <h4 className={type.subhead}>What wasn&apos;t working</h4>
+            <p className={`mt-4 ${type.body}`}>
               Rusty was subjected to numerous rounds of antibiotics, each
               exacerbating his condition and leading to a myriad of health
               concerns such as yeast infections, leaky gut, skin problems, paw
@@ -145,11 +140,9 @@ export function About() {
           </div>
 
           <div className="mt-14 grid items-center gap-10 lg:grid-cols-2">
-            <div className="space-y-5 lg:order-2">
-              <p className="text-sm font-semibold tracking-[0.18em] text-secondary uppercase">
-                What changed
-              </p>
-              <p className={body}>
+            <div className="space-y-4 lg:order-2">
+              <h4 className={type.subhead}>What changed</h4>
+              <p className={type.body}>
                 Through extensive research and experimentation, I discovered the
                 profound impact of fresh, wholesome foods and supplements on
                 Rusty&apos;s well-being. Witnessing remarkable improvements in his
@@ -169,8 +162,8 @@ export function About() {
             />
           </div>
 
-          <div className="mt-14 rounded-3xl bg-secondary px-8 py-10 text-white sm:px-12">
-            <p className="text-lg leading-8">
+          <div className="mt-14 rounded-3xl bg-secondary px-8 py-10 sm:px-12">
+            <p className={type.bodyOnDark}>
               Empowered by this newfound knowledge and personal experience, I
               became determined to assist fellow pet parents in nurturing and
               healing their beloved companions through natural, toxin-free

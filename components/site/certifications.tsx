@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { type } from "@/components/site/type";
 
 const certifications = [
   ["AdvancedCanineNutritionSpecialist.jpg", "Advanced Canine Nutrition Specialist Certification", 640, 497],
@@ -12,9 +13,7 @@ const certifications = [
 export function Certifications() {
   return (
     <section id="certifications" className="scroll-mt-24 px-6 py-16 sm:py-20">
-      <h2 className="text-center text-3xl font-semibold text-darkblue sm:text-4xl">
-        Certifications
-      </h2>
+      <h2 className={`text-center ${type.section}`}>Certifications</h2>
       <div className="mx-auto mt-8 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
         {certifications.map(([src, alt, width, height]) => (
           <figure
